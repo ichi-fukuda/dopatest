@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ドパガキテスト</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:sans-serif;
+}
+
+body{
+  background:#FFE3E3;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  padding:20px;
+}
+
+.container{
+  width:100%;
+  max-width:420px;
+  background:#fff;
+  border-radius:24px;
+  padding:32px 24px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+h1{
+  color:#EC6530;
+  font-size:32px;
+  margin-bottom:12px;
+}
+
+.subtitle{
+  color:#777;
+  margin-bottom:40px;
+  font-size:14px;
+}
+
+.question-number{
+  color:#EC6530;
+  font-size:14px;
+  margin-bottom:10px;
+}
+
+.question{
+  font-size:26px;
+  font-weight:bold;
+  line-height:1.5;
+  min-height:120px;
+}
+
+.buttons{
+  display:flex;
+  gap:12px;
+  margin-top:30px;
+}
+
+button{
+  border:none;
+  border-radius:999px;
+  padding:18px;
+  font-size:18px;
+  cursor:pointer;
+  flex:1;
+  transition:.2s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+}
+
+.yes{
+  background:#EC6530;
+  color:white;
+}
+
+.no{
+  background:#8FDDDF;
+}
+
+.result{
+  display:none;
+}
+
+.result-image{
+  width:100%;
+  border-radius:20px;
+  margin:20px 0;
+}
+
+.level{
+  font-size:32px;
+  font-weight:bold;
+  color:#EC6530;
+}
+
+.result-text{
+  font-size:18px;
+  color:#555;
+  margin-top:8px;
+}
+
+.restart{
+  margin-top:24px;
+  width:100%;
+  background:#EC6530;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- クイズ -->
+  <div id="quiz">
+
+    <h1>ドパガキテスト</h1>
+    <p class="subtitle">
+      はい / いいえで答えてください
+    </p>
+
+    <div class="question-number" id="number"></div>
+    <div class="question" id="question"></div>
+
+    <div class="buttons">
+      <button class="yes" onclick="answer(true)">
+        はい
+      </button>
+
+      <button class="no" onclick="answer(false)">
+        いいえ
+      </button>
+    </div>
+
+  </div>
+
+  <!-- 結果 -->
+  <div class="result" id="result">
+
+    <div class="level" id="level"></div>
+
+    <p class="result-text" id="scoreText"></p>
+
+    <img
+      id="resultImage"
+      class="result-image"
+      src=""
+      alt="結果画像"
+    />
+
+    <button class="restart" onclick="restartQuiz()">
+      もう一度診断する
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+const questions = [
+  "すぐSNSを開く",
+  "通知が気になる",
+  "短い動画を連続で見てしまう",
+  "待ち時間が苦手",
+  "スマホを無意識に触る",
+  "気づくと時間が溶ける",
+  "刺激がないと退屈",
+  "寝る前もスマホを見る",
+  "集中が続かない",
+  "『あと5分』が止まらない"
+];
+
+let currentQuestion = 0;
+let yesCount = 0;
+
+const questionEl =
+document.getElementById("question");
+
+const numberEl =
+document.getElementById("number");
+
+function showQuestion(){
+
+  numberEl.textContent =
+  `Q${currentQuestion+1}/10`;
+
+  questionEl.textContent =
+  questions[currentQuestion];
+}
+
+function answer(isYes){
+
+  if(isYes){
+    yesCount++;
+  }
+
+  currentQuestion++;
+
+  if(currentQuestion < questions.length){
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult(){
+
+  document.getElementById("quiz")
+  .style.display = "none";
+
+  document.getElementById("result")
+  .style.display = "block";
+
+  let level = "";
+  let image = "";
+
+  // ドパ1
+  if(yesCount <= 1){
+    level = "ドパ1";
+    image = "images/dopa1.png";
+  }
+
+  // ドパ2
+  else if(yesCount <= 3){
+    level = "ドパ2";
+    image = "images/dopa2.png";
+  }
+
+  // ドパ3
+  else if(yesCount <= 5){
+    level = "ドパ3";
+    image = "images/dopa3.png";
+  }
+
+  // ドパ4
+  else if(yesCount <= 7){
+    level = "ドパ4";
+    image = "images/dopa4.png";
+  }
+
+  // ドパ5
+  else{
+    level = "ドパ5";
+    image = "images/dopa5.png";
+  }
+
+  document.getElementById("level")
+  .textContent = level;
+
+  document.getElementById("scoreText")
+  .textContent =
+  `YES ${yesCount}/10`;
+
+  document.getElementById("resultImage")
+  .src = image;
+}
+
+function restartQuiz(){
+
+  currentQuestion = 0;
+  yesCount = 0;
+
+  document.getElementById("quiz")
+  .style.display = "block";
+
+  document.getElementById("result")
+  .style.display = "none";
+
+  showQuestion();
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
